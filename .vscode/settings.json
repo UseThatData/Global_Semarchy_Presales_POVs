@@ -1,0 +1,7 @@
+{
+    "semarchy.dm.apiKey": "8q2Syly.dzSXnLKcFCpXdrDRuCBNDeDdVj8iIQSztBH",
+    "semarchy.dm.datasource": "datasource1",
+    "semarchy.dm.dataLocation": "Dealer360",
+    "semarchy.dm.modelFolderPath": "Global_Semarchy_Presales_POVs/src/amer_ford_dealer360",
+    "semarchy.dm.instanceUrl": "https://ford-d360.na.semarchy.net/dm"
+}

@@ -1,0 +1,357 @@
+_package: ProductRetail.entities.Product.forms
+_type: Form
+_name: ProductEditingForm
+entity: ProductRetail.entities.Product.Product
+default: false
+
+formTabs:
+  - _type: FormTab
+    _name: GeneralInformation
+    displayFormTabAs: ICON_LABEL
+    documentationInterpreter: LITERAL
+    iconUrl: images://mdi/package-variant.svg
+    label: General Information
+    visibleValue: '1'
+    visibleValueInterpreter: LITERAL
+
+    content:
+      - _type: FormContainer
+        _name: Container34
+        layoutDirection: ROW
+
+        content:
+          - _type: FormContainer
+            _name: Container43
+            relativeWidth: 33
+            layoutDirection: COLUMN
+
+            content:
+              - _type: IdField
+                _name: ID
+                documentation: Unique product ID. Please refer to our **internal guidelines**
+                documentationInterpreter: LITERAL
+                useCustomLabel: false
+                value: ID
+                dataType: LONG_INTEGER
+                visibleValue: '1'
+                visibleValueInterpreter: LITERAL
+                authoringMode: auto
+                helperText: Unique numeric product ID. Refer to internal guidelines.
+                componentProperties:
+                  textTypography: body-1
+                  textAlign: left
+                labelProperties:
+                  isFloating: '1'
+                  position: left
+                  isVisible: '1'
+                  typography: caption
+                  alignment: right
+
+              - _type: TextField
+                _name: Name
+                documentation: Friendly name of a product. Consider using meaningful descriptions
+                documentationInterpreter: LITERAL
+                useCustomLabel: false
+                value: Name
+                dataType: STRING
+                visibleValue: '1'
+                visibleValueInterpreter: LITERAL
+                authoringMode: auto
+                helperText: Please use meaningful descriptions to optimize SEO.
+                componentProperties:
+                  textTypography: display-1
+                  textAlign: left
+                  isMultiline: '0'
+                  multilineMaxLines: '3'
+                  multilineMinLines: '1'
+                  isCharCounterVisible: '0'
+                labelProperties:
+                  position: left
+                  typography: caption
+                  isFloating: '1'
+                  alignment: right
+                  isVisible: '0'
+
+              - _type: ReferenceField
+                _name: FDN_Brand
+                label: Brand
+                useCustomLabel: true
+                value: FDN_Brand
+                dataType: STRING
+                visibleValue: '1'
+                visibleValueInterpreter: LITERAL
+                referencedEntity: ProductRetail.entities.Brand.Brand
+                authoringMode: auto
+                helperText: You can also create a new Brand from the Brand menu.
+                componentProperties:
+                  displayType: chip
+                  textTypography: body-1
+                  textAlign: left
+                  useSecondaryTextInChip: '1'
+                  useAvatarInChip: '1'
+                labelProperties:
+                  alignment: right
+                  position: left
+                  isVisible: '1'
+                  typography: caption
+
+              - _type: ReferenceField
+                _name: FDN_Family
+                label: Family
+                useCustomLabel: true
+                value: FDN_Family
+                dataType: STRING
+                visibleValue: '1'
+                visibleValueInterpreter: LITERAL
+                referencedEntity: ProductRetail.entities.Family.Family
+                authoringMode: auto
+                helperText: Pick a family then select a subfamily from the subfamilies within this
+                componentProperties:
+                  useAvatarInChip: '1'
+                  textTypography: body-1
+                  textAlign: chip
+                  useSecondaryTextInChip: '1'
+                labelProperties:
+                  alignment: right
+                  typography: caption
+                  isVisible: '1'
+                  position: left
+
+              - _type: ReferenceField
+                _name: FDN_SubFamily
+                label: Sub Family
+                useCustomLabel: true
+                value: FDN_SubFamily
+                dataType: STRING
+                visibleValue: '1'
+                visibleValueInterpreter: LITERAL
+                referencedEntity: ProductRetail.entities.SubFamily.SubFamily
+                authoringMode: auto
+                componentProperties:
+                  textTypography: body-1
+                  displayType: chip
+                  useSecondaryTextInChip: '1'
+                  useAvatarInChip: '1'
+                  textAlign: left
+                labelProperties:
+                  isVisible: '1'
+                  alignment: right
+                  typography: caption
+                  position: left
+
+          - _type: FormContainer
+            _name: Container45
+            relativeWidth: 66
+            layoutDirection: COLUMN
+
+            content:
+              - _type: TextField
+                _name: Description
+                documentation: "'Please consider the following when writing a desritive text for the product: To get started, you need to know exactly who the buyer is: 1. Define'"
+                documentationInterpreter: LITERAL
+                useCustomLabel: false
+                value: Description
+                dataType: STRING
+                visibleValue: '1'
+                visibleValueInterpreter: LITERAL
+                authoringMode: auto
+                componentProperties:
+                  isMultiline: '1'
+                  isCharCounterVisible: '0'
+                  multilineMaxLines: '3'
+                  textTypography: body-1
+                  multilineMinLines: '5'
+                  textAlign: left
+                labelProperties:
+                  alignment: left
+                  isVisible: '0'
+                  isFloating: '1'
+                  position: top
+                  typography: caption
+
+              - _type: ImageField
+                _name: ImageURL
+                documentation: Consider connecting with the *marketing* department to get the
+                documentationInterpreter: LITERAL
+                useCustomLabel: false
+                value: ImageURL
+                dataType: STRING
+                visibleValue: '1'
+                visibleValueInterpreter: LITERAL
+                authoringMode: auto
+                componentProperties:
+                  imageSourceType: url
+                  textTypography: body-1
+                  imageHeight: '300'
+                  imageAlign: middle-center
+                  imageMode: fit
+                  showFullSizeOnClick: '1'
+                  fallbackImageType: url
+                labelProperties:
+                  isFloating: '1'
+                  alignment: right
+                  isVisible: '0'
+                  typography: caption
+                  position: left
+
+  - _type: FormTab
+    _name: AdditionalAttributes
+    displayFormTabAs: LABEL
+    documentationInterpreter: LITERAL
+    label: Additional Attributes
+    visibleValue: '1'
+    visibleValueInterpreter: LITERAL
+
+    content:
+      - _type: FormContainer
+        _name: Container33
+        layoutDirection: ROW
+
+        content:
+          - _type: FormContainer
+            _name: Container44
+            layoutDirection: COLUMN
+
+            content:
+              - _type: MenuField
+                _name: SalesUnit
+                documentation: "'Sales unit is a goverened list of values that is dictated by our Supply Chain department. Valid values are: * Pair * Piece * Set'"
+                documentationInterpreter: LITERAL
+                label: Sales Unit
+                useCustomLabel: true
+                value: SalesUnit
+                dataType: STRING
+                visibleValue: '1'
+                visibleValueInterpreter: LITERAL
+                authoringMode: auto
+                helperText: Select Piece for apparel and Pair for footwear
+                componentProperties:
+                  listSort: code
+                  textAlign: left
+                  textTypography: body-1
+                  listSourceType: list-of-values
+                labelProperties:
+                  alignment: right
+                  typography: caption
+                  position: left
+                  isVisible: '1'
+
+              - _type: TextField
+                _name: Material
+                documentation: Decribes the main material used as it apears in the shipping box.
+                documentationInterpreter: LITERAL
+                useCustomLabel: false
+                value: Material
+                dataType: STRING
+                visibleValue: '1'
+                visibleValueInterpreter: LITERAL
+                authoringMode: auto
+                helperText: As it apears on the shipping box. See internal guidelines.
+                componentProperties:
+                  multilineMinLines: '1'
+                  multilineMaxLines: '3'
+                  textTypography: body-1
+                  isMultiline: '0'
+                  textAlign: left
+                  isCharCounterVisible: '0'
+                labelProperties:
+                  typography: caption
+                  isVisible: '1'
+                  isFloating: '1'
+                  alignment: right
+                  position: left
+
+              - _type: MenuField
+                _name: Origin
+                documentation: Country of origin for the product. Labelling our products with the country of origin gives a better user experience for our international customers browsing our online catalog.
+                documentationInterpreter: LITERAL
+                useCustomLabel: false
+                value: Origin
+                dataType: STRING
+                visibleValue: '1'
+                visibleValueInterpreter: LITERAL
+                authoringMode: auto
+                helperText: Used mainly for our our international customers
+                componentProperties:
+                  listSort: none
+                  textTypography: body-1
+                  textAlign: left
+                labelProperties:
+                  alignment: right
+                  position: left
+                  typography: caption
+                  isVisible: '1'
+
+          - _type: FormContainer
+            _name: Container42
+            layoutDirection: COLUMN
+
+            content:
+              - _type: TextField
+                _name: HeelHeight
+                documentation: Property that applies only to womens and girls shoes. Important
+                documentationInterpreter: LITERAL
+                useCustomLabel: false
+                value: HeelHeight
+                dataType: STRING
+                visibleValue: FID_Family in ('WOMENSSHOES', 'GIRLSSHOES')
+                visibleValueInterpreter: SEMQL
+                authoringMode: auto
+                componentProperties:
+                  textTypography: body-1
+                  isCharCounterVisible: '0'
+                  multilineMaxLines: '3'
+                  textAlign: left
+                  multilineMinLines: '1'
+                  isMultiline: '0'
+                labelProperties:
+                  isVisible: '1'
+                  position: left
+                  typography: caption
+                  alignment: right
+
+              - _type: MenuField
+                _name: ClosureType
+                documentation: Important attribute for shoes. Consider providing this information
+                documentationInterpreter: LITERAL
+                useCustomLabel: false
+                value: ClosureType
+                dataType: STRING
+                visibleValue: FID_Family in ('WOMENSSHOES', 'MENSSHOES', 'GIRLSSHOES', 'BOYSSHOES')
+                visibleValueInterpreter: SEMQL
+                authoringMode: auto
+                helperText: Important attribute for shoes.
+                componentProperties:
+                  textTypography: body-1
+                  listSort: none
+                  textAlign: left
+                labelProperties:
+                  alignment: right
+                  position: left
+                  typography: caption
+                  isVisible: '1'
+                  
+              - _type: TextField
+                _name: CareInstructions
+                documentation: Descriptive information for apparel products only. Does not apply
+                documentationInterpreter: LITERAL
+                useCustomLabel: false
+                value: CareInstructions
+                dataType: STRING
+                visibleValue: FID_Family in ('WOMENSCLOTHING', 'MENSCLOTHING', 'BOYSCLOTHING')
+                visibleValueInterpreter: SEMQL
+                authoringMode: auto
+                helperText: Should match the product label
+                componentProperties:
+                  multilineMaxLines: '2'
+                  isCharCounterVisible: '1'
+                  isMultiline: '1'
+                  textTypography: body-1
+                  textAlign: left
+                  multilineMinLines: '2'
+                labelProperties:
+                  alignment: right
+                  isVisible: '1'
+                  typography: caption
+                  isFloating: '1'
+                  position: left

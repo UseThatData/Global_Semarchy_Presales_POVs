@@ -1,0 +1,236 @@
+_package: ProductRetail.workflows
+_type: Workflow
+_name: AddProduct
+label: Add Product
+workflowAdminRole: DataSteward
+
+notifications:
+  workflowAdminOnDueDate: false
+
+generalProperties:
+  attachmentMaxFileCount: 5
+  attachmentMaxFileSize: 10000
+  attachmentMimeTypes: '*'
+
+retentionPolicy:
+  retentionTimeUnit: DAYS
+  retentionType: FOREVER
+
+dataScope:
+  - entity: ProductRetail.entities.Product.Product
+    _type: RootEntity
+    _name: Product
+    cardinality: SINGLE_RECORD
+    displayCard: ProductRetail.entities.Product.display_cards.ProductDisplayCard
+    childEntities:
+      - ref: ProductRetail.references.ItemHasProduct
+        childEntities:
+          - ref: ProductRetail.references.ItemImageHasItem
+
+steps:
+
+  - _type: StartFromEmptySelectionEvent
+    _name: Start
+    position:
+      x: -480
+      y: -80
+    label: Start
+    initiatorRequiredRole: BusinessUser
+    defaultPriority: NORMAL
+    startupParameters:
+      attachmentParamRequired: false
+      attachmentParamSupported: false
+      commentParamRequired: false
+      commentParamSupported: false
+      descriptionParamSupported: false
+      dueDateParamRequired: false
+      dueDateParamSupported: false
+      nextTaskAssigneeRequired: false
+      nextTaskAssigneeSupported: false
+      priorityParamSupported: false
+      showWaitDialog: true
+    transition:
+      _type: StartEventTransition
+      _name: outgoing
+      toStep: ProductRetail.workflows.AddProduct.CreateProduct
+
+  - _type: EndEvent
+    _name: End
+    position:
+      x: 440
+      y: -80
+
+  - _type: UserTask
+    _name: CreateProduct
+    label: Create Product
+    icon: images://mdi/account-edit.svg
+    position:
+      x: -270
+      y: -80
+    application: ProductRetail.applications.ProductRetailMDM
+    assigneeRequiredRole: BusinessUser
+    assigneeCondition: Username=UserTaskInstance.StepInstance.WorkflowInstance.InitiatorName
+    assigneeCanRelease: true
+    notificationsOnTaskAssignment:
+      toAssignee: true
+      toCandidates: true
+    notificationsOnTaskExpiration:
+      taskMaxDuration: 0
+      toAdmin: false
+      toCandidatesOrAssignee: false
+      toRole: ""
+    notificationsOnWorkflowDueDate:
+      toCandidatesOrAssignee: false
+    taskType: DATA_AUTHORING
+    entity: ProductRetail.entities.Product.Product
+    stepper: ProductRetail.entities.Product.steppers.ProductStepper
+    myTasksConfiguration:
+      collection: ProductRetail.entities.Product.collection_views.ProductCollection
+    transitions:
+      - _type: UserTaskTransition
+        _name: SendToReview
+        label: Send To Review
+        toStep: ProductRetail.workflows.AddProduct.ApproveProduct
+        userTaskCompletionRequired: true
+        behaviorOnTransition: KEEP_DATA
+        showWaitDialog: true
+        transitionParameters:
+          nextTaskAssigneeSupported: false
+          nextTaskAssigneeRequired: false
+          descriptionParamSupported: true
+          commentParamSupported: true
+          commentParamRequired: false
+          priorityParamSupported: true
+          dueDateParamSupported: false
+          dueDateParamRequired: false
+          attachmentParamSupported: true
+          attachmentParamRequired: false
+      - _type: UserTaskTransition
+        _name: Cancel
+        label: Cancel
+        toStep: ProductRetail.workflows.AddProduct.End
+        bendPoints:
+          - x: 0
+            y: -120
+          - x: 710
+            y: -120
+        userTaskCompletionRequired: true
+        behaviorOnTransition: KEEP_DATA
+        showWaitDialog: true
+        transitionParameters:
+          nextTaskAssigneeSupported: false
+          nextTaskAssigneeRequired: false
+          descriptionParamSupported: false
+          commentParamSupported: true
+          commentParamRequired: false
+          priorityParamSupported: false
+          dueDateParamSupported: false
+          dueDateParamRequired: false
+          attachmentParamSupported: true
+          attachmentParamRequired: false
+
+  - _type: UserTask
+    _name: ApproveProduct
+    label: Approve Product
+    icon: images://mdi/account-check.svg
+    position:
+      x: 50
+      y: -80
+    application: ProductRetail.applications.ProductRetailMDM
+    assigneeRequiredRole: DataSteward
+    assigneeCanRelease: true
+    taskType: DATA_AUTHORING
+    entity: ProductRetail.entities.Product.Product
+    stepper: ProductRetail.entities.Product.steppers.ProductStepper
+    myTasksConfiguration:
+      collection: ProductRetail.entities.Product.collection_views.ProductCollection
+    notificationsOnTaskAssignment:
+      toAssignee: true
+      toCandidates: true
+    notificationsOnTaskExpiration:
+      taskMaxDuration: 0
+      toAdmin: false
+      toCandidatesOrAssignee: false
+      toRole: ""
+    notificationsOnWorkflowDueDate:
+      toCandidatesOrAssignee: false
+    transitions:
+      - _type: UserTaskTransition
+        _name: SaveToxDM
+        label: Save To xDM
+        toStep: ProductRetail.workflows.AddProduct.SubmitData
+        userTaskCompletionRequired: true
+        behaviorOnTransition: KEEP_DATA
+        showWaitDialog: true
+        transitionParameters:
+          nextTaskAssigneeSupported: false
+          nextTaskAssigneeRequired: false
+          descriptionParamSupported: false
+          commentParamSupported: true
+          commentParamRequired: false
+          priorityParamSupported: false
+          dueDateParamSupported: false
+          dueDateParamRequired: false
+          attachmentParamSupported: true
+          attachmentParamRequired: false
+      - _type: UserTaskTransition
+        _name: SendBackForCorrection
+        label: Send Back For Correction
+        toStep: ProductRetail.workflows.AddProduct.CreateProduct
+        bendPoints:
+          - x: -40
+            y: 130
+          - x: -320
+            y: 130
+        userTaskCompletionRequired: true
+        behaviorOnTransition: KEEP_DATA
+        showWaitDialog: true
+        transitionParameters:
+          nextTaskAssigneeSupported: false
+          nextTaskAssigneeRequired: false
+          descriptionParamSupported: false
+          commentParamSupported: true
+          commentParamRequired: true
+          priorityParamSupported: false
+          dueDateParamSupported: false
+          dueDateParamRequired: false
+          attachmentParamSupported: true
+          attachmentParamRequired: false
+      - _type: UserTaskTransition
+        _name: DiscardProduct
+        label: Discard Product
+        toStep: ProductRetail.workflows.AddProduct.End
+        bendPoints:
+          - x: 80
+            y: 130
+          - x: 390
+            y: 130
+        userTaskCompletionRequired: true
+        behaviorOnTransition: KEEP_DATA
+        showWaitDialog: true
+        transitionParameters:
+          nextTaskAssigneeSupported: false
+          nextTaskAssigneeRequired: false
+          descriptionParamSupported: false
+          commentParamSupported: true
+          commentParamRequired: false
+          priorityParamSupported: false
+          dueDateParamSupported: false
+          dueDateParamRequired: false
+          attachmentParamSupported: true
+          attachmentParamRequired: false
+
+  - _type: SubmitAutomation
+    _name: SubmitData
+    label: Submit Data
+    position:
+      x: 300
+      y: -80
+    integrationJob: ProductRetail.model_jobs.ALL
+    submitUserExpression: WorkflowInstance.InitiatorName
+    transition:
+      _type: AutomationTransition
+      _name: outgoing
+      label: Outgoing
+      toStep: ProductRetail.workflows.AddProduct.End
+

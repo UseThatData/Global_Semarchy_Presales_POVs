@@ -1,0 +1,5 @@
+_type: Model
+_name: amer_ford_dealer360
+label: amer_ford_dealer360
+modelConfiguration:
+  type: POSTGRESQL

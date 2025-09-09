@@ -1,0 +1,7 @@
+_package: amer_ford_dealer360.publishers
+_name: FORDUSA
+_type: Publisher
+label: FORDUSA
+active: true
+code: FORDUSA
+color: md:yellow

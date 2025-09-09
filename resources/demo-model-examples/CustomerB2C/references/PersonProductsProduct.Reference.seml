@@ -1,0 +1,29 @@
+_package: CustomerB2C.references
+_type: Reference
+_name: PersonProductsProduct
+label: Person Products Product
+physicalName: PERSON_PRODUCTS_PRODUCT
+oneToMany: false
+validationScope: PRE_CONSO
+deletePropagation: CASCADE
+splitDuplicatePropagation: NONE
+fromEntity: CustomerB2C.entities.PersonProduct.PersonProduct
+fromRoleName: Person Product
+fromRolePluralLabel: Person Products
+fromRoleLabel: Person Product
+toEntity: CustomerB2C.entities.Product.Product
+toRoleName: Product
+foreignAttribute:
+  _type: ForeignAttribute
+  _name: Product
+  label: Product
+  physicalName: PRODUCT
+toRoleLabel: Product
+toRolePhysicalName: PRODUCT
+brokenValidationLabel: ''
+mandatoryValidationLabel: ''
+
+
+
+
+

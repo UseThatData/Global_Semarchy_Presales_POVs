@@ -1,0 +1,114 @@
+Dealer (Golden Dealer Record)
+
+Attributes: all 38 fields you specified
+
+Source Systems: GOLDD (NA), DID (EU)
+
+Master ID: GoldenDealerID (new)
+
+2. Match Rules
+Tier 1: Exact Identifiers
+
+Highest priority, deterministic matches:
+
+GOLDD: Exact match on PACode
+
+DID: Exact match on (SalesCode + Subcode)
+
+Cross-system: If a record from GOLDD and DID share the same SalesCode, they are candidates
+
+Tier 2: Fuzzy Matching (Inconsistencies handled here)
+
+Used when Tier 1 fails:
+
+LegalName:
+
+Fuzzy (Levenshtein / Double Metaphone) to handle typos → e.g. “Motrs” vs “Motors”
+
+TradeName:
+
+Fuzzy, also accounting for common suffix differences (Inc, LLC, Centre, Center)
+
+DealerZip + CountryCode:
+
+Must be exact (anchors fuzzy name matches to the right geography)
+
+Address fields:
+
+Standardization to handle “Street” → “St”, “Avenue” → “Ave”
+
+Tier 3: Out-of-Scope IDs
+
+Financial IDs (DISNE, ATLAS) → Not available in this PoC
+
+3. Merge Rules
+Rule 1: Source Precedence
+
+North America → Prefer GOLDD
+
+Europe → Prefer DID
+
+Rule 2: Last Update Timestamp
+
+If both systems provide conflicting non-authoritative values (e.g., phone numbers), take the most recent update
+
+Rule 3: Skip NULLs
+
+A NULL or empty value from any source will never overwrite a populated attribute in the golden record
+
+4. Data Stewardship Setup
+
+Match Confidence Bands:
+
+High confidence (>95%) → Auto-merge
+
+Medium confidence (70–95%) → Steward review (e.g., typo vs legitimate different dealer)
+
+Low confidence (<70%) → Remains unmerged, flagged for manual review
+
+Steward Dashboard Filters:
+
+“Records missing phone number” (test NULL overwrite rule)
+
+“Potential duplicates by LegalName fuzzy” (test typos)
+
+“Address standardization mismatch” (test abbreviations)
+
+5. Alignment with Injected Inconsistencies
+
+Typos in Legal/Trade Names (~10%) → Covered by fuzzy match rule
+
+Address abbreviations (~5%) → Covered by address standardization step in Semarchy integration or Loqate plug-in
+
+NULL Phone Numbers (~5%) → Covered by Skip NULL merge rule
+
+✅ With this config, your PoC can:
+
+Show match/merge working for exact keys (PA Code, Sales+Subcode)
+
+Show fuzzy logic catching typos/abbreviations
+
+Show stewardship workflow for medium-confidence cases
+
+{
+  "GOLDD": {
+    "LegalName": "Typos injected in ~10% of records to simulate fuzzy matching.",
+    "DealerAddress": "Street/Avenue abbreviated (e.g., 'Street' → 'St') in ~5% of records.",
+    "PhoneNumber": "Set to NULL in ~5% of records."
+  },
+  "DID": {
+    "TradeName": "Typos injected in ~10% of records to simulate fuzzy matching.",
+    "DealerAddress": "Street/Avenue abbreviated in ~5% of records.",
+    "PhoneNumber": "Set to NULL in ~5% of records."
+  },
+  "MatchingRulesConsidered": [
+    "Tier 1: Exact match on PA Code (GOLDD) or SalesCode + Subcode (DID).",
+    "Tier 2: Fuzzy match on Legal Name + exact match on Dealer Zip + Country Code.",
+    "Tier 3: Financial IDs (out of scope for PoC)."
+  ],
+  "MergeRulesConsidered": [
+    "Source precedence: GOLDD for NA, DID for EU.",
+    "Last Update Timestamp as tie-breaker.",
+    "Skip NULLs to avoid overwriting existing values."
+  ]
+}

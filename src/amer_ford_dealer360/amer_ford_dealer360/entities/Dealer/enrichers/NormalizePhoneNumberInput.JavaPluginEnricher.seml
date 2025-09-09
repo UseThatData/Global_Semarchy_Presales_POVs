@@ -1,0 +1,23 @@
+_package: amer_ford_dealer360.entities.Dealer.enrichers
+_type: JavaPluginEnricher
+_name: NormalizePhoneNumberInput
+label: Normalize Phone Number
+enricherExecutionScope: PRE_CONSO
+entity: amer_ford_dealer360.entities.Dealer.Dealer
+numberOfRetry: 0
+onErrorBehavior: FAIL_JOB
+pluginId: com.semarchy.engine.plugins.convergence.phone
+processingBatchSize: 1
+threadPoolSize: 1
+pluginInputs:
+  - inputName: IN_COUNTRY_CODE
+    expression: COALESCE(LEFT(CountryCode,2), 'US')
+  - inputName: IN_PHONE
+    expression: PhoneNumberInput
+  - inputName: IN_PHONE_FORMAT
+    expression: "'E164'"
+  - inputName: IN_REGION_CALLING_FROM
+    expression: COALESCE(LEFT(CountryCode,2), 'US')
+pluginOutputs:
+  - attributeName: PhoneNumber
+    outputName: ENRICHED_PHONE

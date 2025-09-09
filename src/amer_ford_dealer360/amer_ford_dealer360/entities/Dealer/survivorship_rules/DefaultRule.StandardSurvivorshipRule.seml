@@ -1,0 +1,11 @@
+_package: amer_ford_dealer360.entities.Dealer.survivorship_rules
+_type: StandardSurvivorshipRule
+_name: DefaultRule
+entity: amer_ford_dealer360.entities.Dealer.Dealer
+label: Default Rule
+description: ""
+documentation: ""
+defaultRule: true
+consolidationStrategy: CUSTOM_RANKING
+consolidationSkipNulls: false
+overrideStrategy: NO_OVERRIDE

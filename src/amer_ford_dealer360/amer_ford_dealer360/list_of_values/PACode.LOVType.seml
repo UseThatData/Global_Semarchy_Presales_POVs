@@ -1,0 +1,32 @@
+_package: amer_ford_dealer360.list_of_values
+_name: PACode
+_type: LOVType
+label: Primary/Secondary Location Codes
+description: 'Ford dealer location type codes'
+validationLabel: ''
+length: 3
+lovValues:
+  - label: Primary Location
+    description: 'Main dealer location'
+    code: P
+  - label: Separate Branch Location
+    description: 'Secondary dealer branch'
+    code: S01
+  - label: Wholesale Parts Sales
+    description: 'Parts wholesale facility'
+    code: S02
+  - label: Fleet Servicing Facility
+    description: 'Fleet service location'
+    code: S04
+  - label: Warranty Labor Rate Location
+    description: 'Separate warranty labor rate facility'
+    code: S06
+  - label: Fleet Location
+    description: 'Fleet sales and service'
+    code: S10
+  - label: FAD Satellite Location
+    description: 'Ford Authorized Distributor satellite'
+    code: S22
+  - label: Quick Lane
+    description: 'Quick Lane service center'
+    code: S23

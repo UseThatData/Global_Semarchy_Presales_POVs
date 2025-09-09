@@ -1,0 +1,7 @@
+_package: amer_ford_dealer360.publishers
+_name: DID
+_type: Publisher
+label: DID
+active: true
+code: DID
+color: md:purple

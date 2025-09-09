@@ -1,0 +1,16 @@
+_package: amer_ford_dealer360.entities.DealerTest.display_cards
+_type: DisplayCard
+_name: DealerTestDisplayCard
+entity: amer_ford_dealer360.entities.DealerTest.DealerTest
+default: true
+primaryTextExpression: SEM_NUMBER_TO_CHAR(DealerTestID)
+primaryImageValueInterpreter: LITERAL
+avatarImageSourceType: URL
+primaryImageAlign: MIDDLE_CENTER
+primaryImageMode: FIT
+primaryImageFallbackValueInterpreter: LITERAL
+primaryImageFallbackSourceType: URL
+avatarImageValueInterpreter: LITERAL
+primaryImageSourceType: URL
+avatarImageAlign: MIDDLE_CENTER
+avatarImageMode: FIT

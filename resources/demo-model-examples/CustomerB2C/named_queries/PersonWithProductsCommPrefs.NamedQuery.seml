@@ -1,0 +1,90 @@
+_package: CustomerB2C.named_queries
+_type: NamedQuery
+_name: PersonWithProductsCommPrefs
+active: true
+defaultLimit: 100
+filter: ID = :QUERY_PARAM_ID
+queryParameters:
+  - _name: ID
+    _type: QueryParameter
+    bindingName: QUERY_PARAM_ID
+    mandatory: true
+    dataType: NUMBER
+rootQueryObject: CustomerB2C.named_queries.PersonWithProductsCommPrefs.Person
+queryObjects:
+  - _name: Person
+    _type: QueryObject
+    entity: CustomerB2C.entities.Person.Person
+    objectProperties:
+      - _name: ID
+        _type: ObjectProperty
+        type: VALUE
+        semQlExpression: ID
+      - _name: FirstName
+        _type: ObjectProperty
+        type: VALUE
+        semQlExpression: NormalizedFirstName
+      - _name: LastName
+        _type: ObjectProperty
+        type: VALUE
+        semQlExpression: NormalizedLastName
+      - _name: Nickname
+        _type: ObjectProperty
+        type: VALUE
+        semQlExpression: Nickname
+      - _name: PersonType
+        _type: ObjectProperty
+        type: VALUE
+        semQlExpression: PersonType
+      - _name: Products
+        _type: ObjectProperty
+        type: MULTI_RECORDS
+        semQlExpression: PersonProducts
+        targetObject: CustomerB2C.named_queries.PersonWithProductsCommPrefs.PersonProduct
+      - _name: CommunicationChannelPreferences
+        type: MULTI_RECORDS
+        _type: ObjectProperty
+        semQlExpression: CommunicationChannelPreferences
+        targetObject: CustomerB2C.named_queries.PersonWithProductsCommPrefs.CommChanPref
+  - _name: PersonProduct
+    _type: QueryObject
+    entity: CustomerB2C.entities.PersonProduct.PersonProduct
+    objectProperties:
+      - _name: Product
+        _type: ObjectProperty
+        type: VALUE
+        semQlExpression: Product.ProductName
+      - _name: RegistrationDate
+        _type: ObjectProperty
+        type: VALUE
+        semQlExpression: RegistrationDate
+      - _name: PurchaseDate
+        _type: ObjectProperty
+        type: VALUE
+        semQlExpression: PurchaseDate
+  - _name: CommChanPref
+    _type: QueryObject
+    entity: CustomerB2C.entities.CommChanPref.CommChanPref
+    objectProperties:
+      - _name: ContactInformation
+        _type: ObjectProperty
+        type: VALUE
+        semQlExpression: CASE   WHEN CommunicationType = 'EMAIL' THEN Person.CleansedEmail   WHEN
+          CommunicationType = 'PHONE' THEN Person.StandardizedPhone   ELSE Person.Address.Country
+          END
+# CGE: fix expected with DXP-1251 so that we can roll back to the initial semQL expression which is
+# CASE   WHEN CommunicationType = 'EMAIL' THEN Person.CleansedEmail   WHEN
+            # CommunicationType = 'PHONE' THEN Person.StandardizedPhone   ELSE Person.Address
+            # END
+      - _name: Preference
+        _type: ObjectProperty
+        type: VALUE
+        semQlExpression: Preference
+      - _name: CommunicationType
+        _type: ObjectProperty
+        type: VALUE
+        semQlExpression: CommunicationType
+      - _name: ChannelFrequency
+        _type: ObjectProperty
+        type: VALUE
+        semQlExpression: ChannelFrequency

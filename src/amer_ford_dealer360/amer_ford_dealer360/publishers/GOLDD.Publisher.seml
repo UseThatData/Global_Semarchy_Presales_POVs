@@ -1,0 +1,7 @@
+_package: amer_ford_dealer360.publishers
+_name: GOLDD
+_type: Publisher
+label: GOLDD
+active: true
+code: GOLDD
+color: md:blue

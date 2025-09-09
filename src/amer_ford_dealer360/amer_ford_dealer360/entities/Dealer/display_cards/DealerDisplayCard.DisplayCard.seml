@@ -1,0 +1,16 @@
+_package: amer_ford_dealer360.entities.Dealer.display_cards
+_type: DisplayCard
+_name: DealerDisplayCard
+entity: amer_ford_dealer360.entities.Dealer.Dealer
+default: true
+primaryTextExpression: SEM_TO_CHAR2(GoldenDealerID)
+primaryImageValueInterpreter: LITERAL
+avatarImageSourceType: URL
+primaryImageAlign: MIDDLE_CENTER
+primaryImageMode: FIT
+primaryImageFallbackValueInterpreter: LITERAL
+primaryImageFallbackSourceType: URL
+avatarImageValueInterpreter: LITERAL
+primaryImageSourceType: URL
+avatarImageAlign: MIDDLE_CENTER
+avatarImageMode: FIT

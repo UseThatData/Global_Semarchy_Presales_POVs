@@ -1,0 +1,109 @@
+_package: amer_ford_dealer360.entities.Dealer.action_sets
+_type: ActionSet
+_name: DealerActionSet
+entity: amer_ford_dealer360.entities.Dealer.Dealer
+label: Dealer Action Set
+defaultActionSet: true
+actions:
+  - _type: ImportAction
+    _name: ImportSourceData
+    useCustomLabel: true
+    label: Import Source Data
+    description: 'Import dealer records from source systems (GOLDD/DID)'
+    waitDialogEnabled: false
+    importMode: CREATE_AND_UPDATE
+    stepper: amer_ford_dealer360.entities.Dealer.steppers.AuthorDealers
+    importedRecordType: MASTER
+    allowOtherPublishers: true
+  - _type: CreateAction
+    _name: CreateAuthorDealers
+    label: Create
+    useCustomLabel: true
+    stepper: amer_ford_dealer360.entities.Dealer.steppers.AuthorDealers
+    createMultiple: false
+    createdRecordType: GOLDEN
+    waitDialogEnabled: false
+    allowOtherPublishers: true
+  - _type: EditAction
+    _name: EditAuthorDealers
+    label: Edit
+    useCustomLabel: true
+    stepper: amer_ford_dealer360.entities.Dealer.steppers.AuthorDealers
+    multipleSelectionAllowed: true
+    availableForGoldenData: true
+    availableForMasterData: false
+    availableForErrorData: false
+    waitDialogEnabled: false
+  - _type: MassUpdateAction
+    _name: MassUpdateAuthorDealers
+    label: Mass Update
+    useCustomLabel: true
+    stepper: amer_ford_dealer360.entities.Dealer.steppers.AuthorDealers
+    availableForGoldenData: true
+    availableForErrorData: false
+    availableForMasterData: false
+    waitDialogEnabled: false
+  - _type: DeleteAction
+    _name: Delete
+    label: Delete
+    useCustomLabel: true
+    multipleSelectionAllowed: true
+    deleteType: HARD_DELETE
+    waitDialogEnabled: false
+    availableForGoldenData: true
+    availableForMasterData: false
+  - _type: ExportAction
+    _name: Export
+    label: Export
+    useCustomLabel: true
+    waitDialogEnabled: false
+  - _type: ImportAction
+    _name: ImportAuthorDealers
+    label: Import Golden Records
+    useCustomLabel: true
+    importMode: CREATE_AND_UPDATE
+    stepper: amer_ford_dealer360.entities.Dealer.steppers.AuthorDealers
+    importedRecordType: GOLDEN
+    waitDialogEnabled: false
+    allowOtherPublishers: true
+  - _type: BrowseGraphAction
+    _name: BrowseGraph
+    label: Browse Graph
+    useCustomLabel: true
+    waitDialogEnabled: false
+  - _type: DirectConfirmDupsAction
+    _name: DirectConfirmDuplicates
+    label: Direct Confirm Duplicates
+    useCustomLabel: false
+    waitDialogEnabled: false
+  - _type: ReviewAndConfirm
+    _name: ReviewAndConfirmDuplicatesManageDuplicatesOnDealer
+    label: Review and Confirm Duplicates
+    useCustomLabel: true
+    dupsManager: amer_ford_dealer360.entities.Dealer.dups_managers.ManageDuplicatesOnDealer
+    enableEdit: true
+    mandateConfirmAll: false
+    waitDialogEnabled: false
+  - _type: MergeOrSplit
+    _name: MergeOrSplitDuplicatesManageDuplicatesOnDealer
+    label: Merge Or Split Duplicates
+    useCustomLabel: true
+    dupsManager: amer_ford_dealer360.entities.Dealer.dups_managers.ManageDuplicatesOnDealer
+    enableEdit: true
+    waitDialogEnabled: false
+  - _type: ReviewSuggestions
+    _name: ReviewSuggestionsDuplicatesManageDuplicatesOnDealer
+    label: Review Duplicates Suggestions
+    useCustomLabel: true
+    dupsManager: amer_ford_dealer360.entities.Dealer.dups_managers.ManageDuplicatesOnDealer
+    enableEdit: true
+    waitDialogEnabled: false
+    onAcceptPromptGoldenId: false
+    mandateResolveAllSuggestions: false
+  - _type: ExplainRecordAction
+    _name: ExplainRecord
+    label: Explain Record
+    useCustomLabel: true
+    displayCard: amer_ford_dealer360.entities.Dealer.display_cards.DealerDisplayCard
+    formTab: amer_ford_dealer360.entities.Dealer.forms.DealerForm.Dealer
+    waitDialogEnabled: false

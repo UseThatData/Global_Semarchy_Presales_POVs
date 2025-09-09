@@ -1,0 +1,94 @@
+_package: amer_ford_dealer360.entities.DealerTest.forms
+_type: Form
+_name: DealerTestForm
+entity: amer_ford_dealer360.entities.DealerTest.DealerTest
+default: true
+formTabs:
+  - _type: FormTab
+    _name: DealerTest
+    label: Dealer Test
+    documentationInterpreter: LITERAL
+    visibleValue: "1"
+    visibleValueInterpreter: LITERAL
+    displayFormTabAs: LABEL
+    content:
+      - _type: IdField
+        _name: DealerTestID
+        value: DealerTestID
+        useCustomLabel: false
+        dataType: LONG_INTEGER
+      - _type: TextField
+        _name: StoreNumber
+        value: StoreNumber
+        useCustomLabel: false
+        dataType: STRING
+      - _type: TextField
+        _name: Name
+        value: Name
+        useCustomLabel: false
+        dataType: STRING
+      - _type: TextField
+        _name: Latitude
+        value: Latitude
+        useCustomLabel: false
+        dataType: DECIMAL
+      - _type: TextField
+        _name: Longitude
+        value: Longitude
+        useCustomLabel: false
+        dataType: DECIMAL
+      - _type: TextField
+        _name: Address
+        value: Address
+        useCustomLabel: false
+        dataType: STRING
+      - _type: TextField
+        _name: Street
+        value: Street
+        useCustomLabel: false
+        dataType: STRING
+      - _type: TextField
+        _name: City
+        value: City
+        useCustomLabel: false
+        dataType: STRING
+      - _type: TextField
+        _name: State
+        value: State
+        useCustomLabel: false
+        dataType: STRING
+      - _type: TextField
+        _name: ZipCode
+        value: ZipCode
+        useCustomLabel: false
+        dataType: STRING
+      - _type: TextField
+        _name: Phone
+        value: Phone
+        useCustomLabel: false
+        dataType: STRING
+      - _type: TextField
+        _name: Fax
+        value: Fax
+        useCustomLabel: false
+        dataType: STRING
+      - _type: TextField
+        _name: Email
+        value: Email
+        useCustomLabel: false
+        dataType: STRING
+      - _type: TextField
+        _name: URL
+        value: URL
+        useCustomLabel: false
+        dataType: STRING
+      - _type: TextField
+        _name: Provider
+        value: Provider
+        useCustomLabel: false
+        dataType: STRING
+      - _type: TextField
+        _name: Country
+        value: Country
+        useCustomLabel: false
+        dataType: STRING

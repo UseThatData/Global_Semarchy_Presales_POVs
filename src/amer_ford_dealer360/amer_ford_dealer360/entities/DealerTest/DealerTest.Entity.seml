@@ -1,0 +1,148 @@
+_package: amer_ford_dealer360.entities.DealerTest
+_type: Entity
+_name: DealerTest
+label: Dealer Test
+pluralLabel: Dealer Test
+entityType: BASIC
+physicalTableName: DEALER_TEST
+iconUrl: images://mdi/book.svg
+description: ""
+documentation: ""
+historizeGolden: false
+historizeMaster: false
+enableDelete: true
+attributes:
+  - _type: EntityAttribute
+    _name: DealerTestID
+    label: Dealer Test ID
+    physicalName: DEALER_TEST_ID
+    dataType: LongInteger
+    precision: 38
+    mandatory: true
+    searchable: true
+  - _type: EntityAttribute
+    _name: StoreNumber
+    label: Store Number
+    physicalName: STORE_NUMBER
+    dataType: String
+    length: 10
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: Name
+    label: Name
+    physicalName: NAME
+    dataType: String
+    length: 255
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: Latitude
+    label: Latitude
+    physicalName: LATITUDE
+    dataType: Decimal
+    precision: 9
+    scale: 6
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: Longitude
+    label: Longitude
+    physicalName: LONGITUDE
+    dataType: Decimal
+    precision: 9
+    scale: 6
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: Address
+    label: Address
+    physicalName: ADDRESS
+    dataType: String
+    length: 500
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: Street
+    label: Street
+    physicalName: STREET
+    dataType: String
+    length: 255
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: City
+    label: City
+    physicalName: CITY
+    dataType: String
+    length: 100
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: State
+    label: State
+    physicalName: STATE
+    dataType: String
+    length: 2
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: ZipCode
+    label: Zip Code
+    physicalName: ZIP_CODE
+    dataType: String
+    length: 10
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: Phone
+    label: Phone
+    physicalName: PHONE
+    dataType: String
+    length: 20
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: Fax
+    label: Fax
+    physicalName: FAX
+    dataType: String
+    length: 20
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: Email
+    label: Email
+    physicalName: EMAIL
+    dataType: String
+    length: 255
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: URL
+    label: URL
+    physicalName: URL
+    dataType: String
+    length: 500
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: Provider
+    label: Provider
+    physicalName: PROVIDER
+    dataType: String
+    length: 50
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: Country
+    label: Country
+    physicalName: COUNTRY
+    dataType: String
+    length: 3
+    mandatory: false
+    searchable: true
+sourceIdGeneration:
+  mode: SEQUENCE
+  startWith: 1
+primaryKey: amer_ford_dealer360.entities.DealerTest.DealerTest.DealerTestID

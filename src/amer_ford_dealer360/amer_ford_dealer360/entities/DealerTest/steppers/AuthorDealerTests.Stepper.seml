@@ -1,0 +1,33 @@
+_package: amer_ford_dealer360.entities.DealerTest.steppers
+_type: Stepper
+_name: AuthorDealerTests
+entity: amer_ford_dealer360.entities.DealerTest.DealerTest
+label: Dealer Tests
+rootStep:
+  _type: CollectionStep
+  _name: DealerTests
+  label: Dealer Tests
+  canFinishSubLevel: true
+  enabledOnParentCreate: true
+  enabledOnParentEdit: true
+  formFieldsMode: AUTO
+  linear: false
+  childDeleteType: HARD_DELETE
+  collectionView: amer_ford_dealer360.entities.DealerTest.collection_views.DealerTestCollectionView
+  defaultDisplayType: TABLE
+  customSortEnabled: false
+  userDefinedSortEnabled: true
+  displayGridAllowed: false
+  displayListAllowed: true
+  displayTableAllowed: true
+  useCustomCollectionLabel: false
+  childSteps:
+    - _type: FormStep
+      _name: DealerTest
+      label: Dealer Test
+      canFinishSubLevel: true
+      enabledOnParentCreate: true
+      enabledOnParentEdit: true
+      formFieldsMode: AUTO
+      enableMasterValuePicking: false
+      formTab: amer_ford_dealer360.entities.DealerTest.forms.DealerTestForm.DealerTest

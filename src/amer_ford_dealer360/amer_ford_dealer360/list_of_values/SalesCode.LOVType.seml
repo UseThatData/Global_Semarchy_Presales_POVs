@@ -1,0 +1,35 @@
+_package: amer_ford_dealer360.list_of_values
+_name: SalesCode
+_type: LOVType
+label: Sales Codes
+description: 'Ford Sales Department Codes'
+validationLabel: ''
+length: 3
+lovValues:
+  - label: Ford Car Sales
+    description: ''
+    code: A
+  - label: Ford Part Sales
+    description: ''
+    code: B
+  - label: Ford EV Sales
+    description: ''
+    code: 98s
+  - label: Ford SUV Sales
+    description: ''
+    code: N
+  - label: Ford Truck Sales
+    description: ''
+    code: Y
+  - label: Ford Commercial Vehicle
+    description: ''
+    code: M
+  - label: Ford LC Car Sales
+    description: ''
+    code: L
+  - label: Ford Services
+    description: ''
+    code: K
+  - label: Ford Parts and Sales
+    description: ''
+    code: G

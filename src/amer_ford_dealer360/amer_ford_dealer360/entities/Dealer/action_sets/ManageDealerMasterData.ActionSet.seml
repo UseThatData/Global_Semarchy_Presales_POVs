@@ -1,0 +1,30 @@
+_package: amer_ford_dealer360.entities.Dealer.action_sets
+_type: ActionSet
+_name: ManageDealerMasterData
+entity: amer_ford_dealer360.entities.Dealer.Dealer
+label: Dealer Source Master Action Set
+description: 'Action set for managing source dealer records'
+defaultActionSet: false
+actions:
+  - _type: ImportAction
+    _name: ImportSourceDealers
+    useCustomLabel: true
+    label: Import Source Dealers
+    description: 'Import dealer records from source systems (GOLDD/DID)'
+    waitDialogEnabled: false
+    importMode: CREATE_AND_UPDATE
+    stepper: amer_ford_dealer360.entities.Dealer.steppers.AuthorDealers
+    importedRecordType: MASTER
+    allowOtherPublishers: true
+  - _type: EditAction
+    _name: EditSourceDealers
+    useCustomLabel: true
+    label: Edit Source Dealer
+    description: 'Edit source dealer records'
+    multipleSelectionAllowed: true
+    waitDialogEnabled: false
+    itemsLimit: 1000
+    availableForGoldenData: false
+    availableForMasterData: true
+    availableForErrorData: true
+    stepper: amer_ford_dealer360.entities.Dealer.steppers.AuthorDealers

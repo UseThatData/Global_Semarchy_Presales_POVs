@@ -1,0 +1,551 @@
+_package: amer_ford_dealer360.entities.Dealer.forms
+_type: Form
+_name: DealerGoldenForm
+default: true
+entity: amer_ford_dealer360.entities.Dealer.Dealer
+
+formTabs:
+  - _type: FormTab
+    _name: DealerDetails
+    label: Dealer Details
+    iconUrl: images://mdi/store.svg
+    displayFormTabAs: ICON_LABEL
+    documentationInterpreter: LITERAL
+    visibleValue: '1'
+    visibleValueInterpreter: LITERAL
+
+    content:
+      - _type: FormContainer
+        _name: Container1
+        layoutDirection: ROW
+
+        content:
+          - _type: FormSection
+            _name: BasicInfo
+            label: Basic Information
+            layoutDirection: COLUMN
+            visibleValue: '1'
+            labelWidth: 120px
+            visibleValueInterpreter: LITERAL
+
+            content:
+              - _type: IdField
+                _name: GoldenDealerID
+                value: GoldenDealerID
+                useCustomLabel: false
+                dataType: LONG_INTEGER
+                visibleValue: '1'
+                authoringMode: auto
+                componentProperties:
+                  textAlign: left
+                  textTypography: body-1
+                labelProperties:
+                  isVisible: '1'
+                  alignment: right
+                  position: left
+                  typography: caption
+
+              - _type: TextField
+                _name: DealerID
+                value: DealerID
+                useCustomLabel: false
+                dataType: STRING
+                visibleValue: '1'
+                authoringMode: auto
+                componentProperties:
+                  textAlign: left
+                  textTypography: body-1
+                  multilineMaxLines: '3'
+                  multilineMinLines: '1'
+                labelProperties:
+                  isVisible: '1'
+                  alignment: right
+                  position: left
+                  typography: caption
+
+              - _type: TextField
+                _name: LegalName
+                value: LegalName
+                useCustomLabel: false
+                dataType: STRING
+                visibleValue: '1'
+                authoringMode: auto
+                componentProperties:
+                  textAlign: left
+                  textTypography: body-1
+                  multilineMaxLines: '3'
+                  multilineMinLines: '1'
+                labelProperties:
+                  isVisible: '1'
+                  alignment: right
+                  position: left
+                  typography: caption
+
+              - _type: TextField
+                _name: TradeName
+                value: TradeName
+                useCustomLabel: false
+                dataType: STRING
+                visibleValue: '1'
+                authoringMode: auto
+                componentProperties:
+                  textAlign: left
+                  textTypography: body-1
+                  multilineMaxLines: '3'
+                  multilineMinLines: '1'
+                labelProperties:
+                  isVisible: '1'
+                  alignment: right
+                  position: left
+                  typography: caption
+
+          - _type: FormSection
+            _name: EnrichmentInfo
+            label: Data Enrichment
+            layoutDirection: COLUMN
+            visibleValue: '1'
+            labelWidth: 200px
+            visibleValueInterpreter: LITERAL
+
+            content:
+              - _type: TextField
+                _name: NormalizedLegalName
+                value: NormalizedLegalName
+                useCustomLabel: false
+                dataType: STRING
+                visibleValue: '1'
+                authoringMode: auto
+                componentProperties:
+                  textAlign: left
+                  textTypography: body-1
+                  multilineMaxLines: '3'
+                  multilineMinLines: '1'
+                labelProperties:
+                  isVisible: '1'
+                  alignment: right
+                  position: left
+                  typography: caption
+
+              - _type: TextField
+                _name: NormalizedTradeName
+                value: NormalizedTradeName
+                useCustomLabel: false
+                dataType: STRING
+                visibleValue: '1'
+                authoringMode: auto
+                componentProperties:
+                  textAlign: left
+                  textTypography: body-1
+                  multilineMaxLines: '3'
+                  multilineMinLines: '1'
+                labelProperties:
+                  isVisible: '1'
+                  alignment: right
+                  position: left
+                  typography: caption
+
+  - _type: FormTab
+    _name: LocationDetails
+    label: Location Details
+    iconUrl: images://mdi/office-building-marker.svg
+    visibleValue: '1'
+    displayFormTabAs: ICON_LABEL
+    visibleValueInterpreter: LITERAL
+
+    content:
+      - _type: FormContainer
+        _name: Container2
+        layoutDirection: ROW
+
+        content:
+          - _type: FormSection
+            _name: PhysicalAddress
+            label: Physical Address
+            layoutDirection: COLUMN
+            visibleValue: '1'
+            labelWidth: 120px
+            visibleValueInterpreter: LITERAL
+
+            content:
+              - _type: TextField
+                _name: PhysicalAddress
+                value: PhysicalAddress
+                useCustomLabel: false
+                dataType: STRING
+                visibleValue: '1'
+                authoringMode: auto
+                componentProperties:
+                  textAlign: left
+                  textTypography: body-1
+                  multilineMaxLines: '3'
+                  multilineMinLines: '1'
+                labelProperties:
+                  isVisible: '1'
+                  alignment: right
+                  position: left
+                  typography: caption
+
+              - _type: TextField
+                _name: PhysicalCity
+                value: PhysicalCity
+                useCustomLabel: false
+                dataType: STRING
+                visibleValue: '1'
+                authoringMode: auto
+                componentProperties:
+                  textAlign: left
+                  textTypography: body-1
+                  multilineMaxLines: '3'
+                  multilineMinLines: '1'
+                labelProperties:
+                  isVisible: '1'
+                  alignment: right
+                  position: left
+                  typography: caption
+
+              - _type: TextField
+                _name: PhysicalState
+                value: PhysicalState
+                useCustomLabel: false
+                dataType: STRING
+                visibleValue: '1'
+                authoringMode: auto
+                componentProperties:
+                  textAlign: left
+                  textTypography: body-1
+                  multilineMaxLines: '3'
+                  multilineMinLines: '1'
+                labelProperties:
+                  isVisible: '1'
+                  alignment: right
+                  position: left
+                  typography: caption
+
+              - _type: TextField
+                _name: PhysicalZip
+                value: PhysicalZip
+                useCustomLabel: false
+                dataType: STRING
+                visibleValue: '1'
+                authoringMode: auto
+                componentProperties:
+                  textAlign: left
+                  textTypography: body-1
+                  multilineMaxLines: '3'
+                  multilineMinLines: '1'
+                labelProperties:
+                  isVisible: '1'
+                  alignment: right
+                  position: left
+                  typography: caption
+
+              - _type: TextField
+                _name: CountryCode
+                value: CountryCode
+                useCustomLabel: false
+                dataType: STRING
+                visibleValue: '1'
+                authoringMode: auto
+                componentProperties:
+                  textAlign: left
+                  textTypography: body-1
+                  multilineMaxLines: '3'
+                  multilineMinLines: '1'
+                labelProperties:
+                  isVisible: '1'
+                  alignment: right
+                  position: left
+                  typography: caption
+
+          - _type: FormSection
+            _name: MailingAddress
+            label: Mailing Address
+            layoutDirection: COLUMN
+            visibleValue: '1'
+            labelWidth: 120px
+            visibleValueInterpreter: LITERAL
+
+            content:
+              - _type: TextField
+                _name: MailingAddress
+                value: MailingAddress
+                useCustomLabel: false
+                dataType: STRING
+                visibleValue: '1'
+                authoringMode: auto
+                componentProperties:
+                  textAlign: left
+                  textTypography: body-1
+                  multilineMaxLines: '3'
+                  multilineMinLines: '1'
+                labelProperties:
+                  isVisible: '1'
+                  alignment: right
+                  position: left
+                  typography: caption
+
+              - _type: TextField
+                _name: MailingCity
+                value: MailingCity
+                useCustomLabel: false
+                dataType: STRING
+                visibleValue: '1'
+                authoringMode: auto
+                componentProperties:
+                  textAlign: left
+                  textTypography: body-1
+                  multilineMaxLines: '3'
+                  multilineMinLines: '1'
+                labelProperties:
+                  isVisible: '1'
+                  alignment: right
+                  position: left
+                  typography: caption
+
+              - _type: TextField
+                _name: MailingState
+                value: MailingState
+                useCustomLabel: false
+                dataType: STRING
+                visibleValue: '1'
+                authoringMode: auto
+                componentProperties:
+                  textAlign: left
+                  textTypography: body-1
+                  multilineMaxLines: '3'
+                  multilineMinLines: '1'
+                labelProperties:
+                  isVisible: '1'
+                  alignment: right
+                  position: left
+                  typography: caption
+
+              - _type: TextField
+                _name: MailingZip
+                value: MailingZip
+                useCustomLabel: false
+                dataType: STRING
+                visibleValue: '1'
+                authoringMode: auto
+                componentProperties:
+                  textAlign: left
+                  textTypography: body-1
+                  multilineMaxLines: '3'
+                  multilineMinLines: '1'
+                labelProperties:
+                  isVisible: '1'
+                  alignment: right
+                  position: left
+                  typography: caption
+
+  - _type: FormTab
+    _name: BusinessDetails
+    label: Business Details
+    iconUrl: images://mdi/briefcase-outline.svg
+    visibleValue: '1'
+    displayFormTabAs: ICON_LABEL
+    visibleValueInterpreter: LITERAL
+
+    content:
+      - _type: FormContainer
+        _name: Container3
+        layoutDirection: ROW
+
+        content:
+          - _type: FormSection
+            _name: DealerIdentification
+            label: Dealer Identification
+            layoutDirection: COLUMN
+            visibleValue: '1'
+            labelWidth: 120px
+            visibleValueInterpreter: LITERAL
+
+            content:
+              - _type: TextField
+                _name: SalesCode
+                value: SalesCode
+                useCustomLabel: false
+                dataType: STRING
+                visibleValue: '1'
+                authoringMode: auto
+                componentProperties:
+                  textAlign: left
+                  textTypography: body-1
+                  multilineMaxLines: '3'
+                  multilineMinLines: '1'
+                labelProperties:
+                  isVisible: '1'
+                  alignment: right
+                  position: left
+                  typography: caption
+
+              - _type: TextField
+                _name: PACode
+                value: PACode
+                useCustomLabel: false
+                dataType: STRING
+                visibleValue: '1'
+                authoringMode: auto
+                componentProperties:
+                  textAlign: left
+                  textTypography: body-1
+                  multilineMaxLines: '3'
+                  multilineMinLines: '1'
+                labelProperties:
+                  isVisible: '1'
+                  alignment: right
+                  position: left
+                  typography: caption
+
+              - _type: TextField
+                _name: Subcode
+                value: Subcode
+                useCustomLabel: false
+                dataType: STRING
+                visibleValue: '1'
+                authoringMode: auto
+                componentProperties:
+                  textAlign: left
+                  textTypography: body-1
+                  multilineMaxLines: '3'
+                  multilineMinLines: '1'
+                labelProperties:
+                  isVisible: '1'
+                  alignment: right
+                  position: left
+                  typography: caption
+
+              - _type: TextField
+                _name: MarketCode
+                value: MarketCode
+                useCustomLabel: false
+                dataType: STRING
+                visibleValue: '1'
+                authoringMode: auto
+                componentProperties:
+                  textAlign: left
+                  textTypography: body-1
+                  multilineMaxLines: '3'
+                  multilineMinLines: '1'
+                labelProperties:
+                  isVisible: '1'
+                  alignment: right
+                  position: left
+                  typography: caption
+
+              - _type: TextField
+                _name: AgreementCode
+                value: AgreementCode
+                useCustomLabel: false
+                dataType: STRING
+                visibleValue: '1'
+                authoringMode: auto
+                componentProperties:
+                  textAlign: left
+                  textTypography: body-1
+                  multilineMaxLines: '3'
+                  multilineMinLines: '1'
+                labelProperties:
+                  isVisible: '1'
+                  alignment: right
+                  position: left
+                  typography: caption
+
+          - _type: FormSection
+            _name: ContactInfo
+            label: Contact Information
+            layoutDirection: COLUMN
+            visibleValue: '1'
+            labelWidth: 120px
+            visibleValueInterpreter: LITERAL
+
+            content:
+              - _type: TextField
+                _name: PhoneNumber
+                value: PhoneNumber
+                useCustomLabel: false
+                dataType: STRING
+                visibleValue: '1'
+                authoringMode: auto
+                componentProperties:
+                  textAlign: left
+                  textTypography: body-1
+                  multilineMaxLines: '3'
+                  multilineMinLines: '1'
+                labelProperties:
+                  isVisible: '1'
+                  alignment: right
+                  position: left
+                  typography: caption
+
+              - _type: TextField
+                _name: OwnerFirstName
+                value: OwnerFirstName
+                useCustomLabel: false
+                dataType: STRING
+                visibleValue: '1'
+                authoringMode: auto
+                componentProperties:
+                  textAlign: left
+                  textTypography: body-1
+                  multilineMaxLines: '3'
+                  multilineMinLines: '1'
+                labelProperties:
+                  isVisible: '1'
+                  alignment: right
+                  position: left
+                  typography: caption
+
+              - _type: TextField
+                _name: OwnerLastName
+                value: OwnerLastName
+                useCustomLabel: false
+                dataType: STRING
+                visibleValue: '1'
+                authoringMode: auto
+                componentProperties:
+                  textAlign: left
+                  textTypography: body-1
+                  multilineMaxLines: '3'
+                  multilineMinLines: '1'
+                labelProperties:
+                  isVisible: '1'
+                  alignment: right
+                  position: left
+                  typography: caption
+
+              - _type: TextField
+                _name: EffectiveDate
+                value: EffectiveDate
+                useCustomLabel: false
+                dataType: DATE
+                visibleValue: '1'
+                authoringMode: auto
+                componentProperties:
+                  textAlign: left
+                  textTypography: body-1
+                  multilineMaxLines: '3'
+                  multilineMinLines: '1'
+                labelProperties:
+                  isVisible: '1'
+                  alignment: right
+                  position: left
+                  typography: caption
+
+              - _type: TextField
+                _name: TerminationDate
+                value: TerminationDate
+                useCustomLabel: false
+                dataType: DATE
+                visibleValue: '1'
+                authoringMode: auto
+                componentProperties:
+                  textAlign: left
+                  textTypography: body-1
+                  multilineMaxLines: '3'
+                  multilineMinLines: '1'
+                labelProperties:
+                  isVisible: '1'
+                  alignment: right
+                  position: left
+                  typography: caption

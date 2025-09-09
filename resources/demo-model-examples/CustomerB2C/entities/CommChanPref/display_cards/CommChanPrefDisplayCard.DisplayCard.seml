@@ -1,0 +1,25 @@
+_package: CustomerB2C.entities.CommChanPref.display_cards
+_type: DisplayCard
+_name: CommChanPrefDisplayCard
+entity: CustomerB2C.entities.CommChanPref.CommChanPref
+default: true
+primaryTextExpression: |
+  CASE
+    WHEN CommunicationType = 'EMAIL' THEN Person.CleansedEmail 
+    WHEN CommunicationType = 'PHONE' THEN Person.StandardizedPhone 
+    WHEN CommunicationType = 'MAILING' THEN Person.Address.Country
+    ELSE FirstName 
+  END
+# CGE: fix expected with DXP-1251 so that we can roll back to the initial semQL expression which is
+# WHEN CommunicationType = 'MAILING' THEN Person.Address
+secondaryTextExpression: Preference
+primaryImageSourceType: URL
+primaryImageAlign: MIDDLE_CENTER
+primaryImageMode: FIT
+primaryImageValueInterpreter: LITERAL
+primaryImageFallbackSourceType: URL
+primaryImageFallbackValueInterpreter: LITERAL
+avatarImageSourceType: CONTENT
+avatarImageAlign: MIDDLE_CENTER
+avatarImageMode: FIT
+avatarImageValueInterpreter: LITERAL

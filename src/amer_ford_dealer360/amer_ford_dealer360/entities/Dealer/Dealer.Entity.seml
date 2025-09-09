@@ -1,0 +1,446 @@
+_package: amer_ford_dealer360.entities.Dealer
+_type: Entity
+_name: Dealer
+label: Dealer
+pluralLabel: Dealers
+entityType: FUZZY_MATCHED
+physicalTableName: DEALER
+iconUrl: images://mdi/store.svg
+description: 'Ford Dealer Master Data Management'
+documentation: 'Global Ford Dealer entity combining North American (GOLDD) and European (DID) dealer information'
+historizeGolden: true
+historizeMaster: true
+enableDelete: true
+dataEntryAllowed: true
+attributes:
+  - _type: EntityAttribute
+    _name: GoldenDealerID
+    label: Golden Dealer ID
+    description: 'Unique identifier for the golden dealer record'
+    physicalName: GOLDEN_DEALER_ID
+    dataType: LongInteger
+    precision: 38
+    mandatory: true
+    searchable: true
+  - _type: EntityAttribute
+    _name: DealerID
+    label: Source Dealer ID
+    description: 'Original dealer identifier from source system'
+    physicalName: DEALER_ID
+    dataType: String
+    length: 20
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: SalesCode
+    label: Sales Code
+    description: 'Dealer sales identification code'
+    physicalName: SALES_CODE
+    dataType: String
+    length: 10
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: PACode
+    label: PA Code
+    description: 'Primary Agreement Code for dealer'
+    physicalName: PA_CODE
+    dataType: String
+    length: 10
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: Subcode
+    label: Subcode
+    description: 'Additional dealer identification code'
+    physicalName: SUBCODE
+    dataType: String
+    length: 10
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: MarketCode
+    label: Market Code
+    description: 'Market region identifier'
+    physicalName: MARKET_CODE
+    dataType: String
+    length: 10
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: LegalName
+    label: Legal Name
+    description: 'Official registered business name'
+    physicalName: LEGAL_NAME
+    dataType: String
+    length: 255
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: NormalizedLegalName
+    label: Normalized Legal Name
+    description: 'Standardized legal name for matching'
+    physicalName: NORMALIZED_LEGAL_NAME
+    dataType: String
+    length: 255
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: TradeName
+    label: Trade Name
+    description: 'Business operating name'
+    physicalName: TRADE_NAME
+    dataType: String
+    length: 255
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: NormalizedTradeName
+    label: Normalized Trade Name
+    description: 'Standardized trade name for matching'
+    physicalName: NORMALIZED_TRADE_NAME
+    dataType: String
+    length: 255
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: AgreementCode
+    label: Agreement Code
+    description: 'Type of dealer agreement'
+    physicalName: AGREEMENT_CODE
+    dataType: String
+    length: 5
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: Franchise
+    label: Franchise
+    description: 'Franchise designation'
+    physicalName: FRANCHISE
+    dataType: String
+    length: 5
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: LocationID
+    label: Location ID
+    description: 'Unique location identifier'
+    physicalName: LOCATION_ID
+    dataType: String
+    length: 20
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: LocationCategoryCode
+    label: Location Category Code
+    description: 'Category of dealer location (PRI, SEP, etc.)'
+    physicalName: LOCATION_CATEGORY_CODE
+    dataType: String
+    length: 5
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: LocationName
+    label: Location Name
+    description: 'Name of the dealer location'
+    physicalName: LOCATION_NAME
+    dataType: String
+    length: 100
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: EffectiveDateInput
+    label: Effective Date Input
+    description: 'Start date of dealer agreement'
+    physicalName: EFFECTIVE_DATE_INPUT
+    dataType: String
+    length: 20
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: TerminationDateInput
+    label: Termination Date Input
+    description: 'End date of dealer agreement'
+    physicalName: TERMINATION_DATE_INPUT
+    dataType: String
+    length: 20
+    mandatory: false
+    searchable: true    
+  - _type: EntityAttribute
+    _name: EffectiveDate
+    label: Effective Date
+    description: 'Start date of dealer agreement'
+    physicalName: EFFECTIVE_DATE
+    dataType: Date
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: TerminationDate
+    label: Termination Date
+    description: 'End date of dealer agreement'
+    physicalName: TERMINATION_DATE
+    dataType: Date
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: PhoneNumberInput
+    label: Phone Number Input
+    description: 'Primary contact number'
+    physicalName: PHONE_NUMBER_INPUT
+    dataType: String
+    length: 200
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: PhoneNumber
+    label: Phone Number
+    description: 'Primary contact number'
+    physicalName: PHONE_NUMBER
+    dataType: String
+    length: 25
+    mandatory: false
+    searchable: true    
+  - _type: EntityAttribute
+    _name: MailingAddress
+    label: Mailing Address
+    description: 'Postal mailing address'
+    physicalName: MAILING_ADDRESS
+    dataType: String
+    length: 255
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: MailingCity
+    label: Mailing City
+    description: 'City for postal mail'
+    physicalName: MAILING_CITY
+    dataType: String
+    length: 100
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: MailingState
+    label: Mailing State
+    description: 'State/Province for postal mail'
+    physicalName: MAILING_STATE
+    dataType: String
+    length: 50
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: MailingZip
+    label: Mailing ZIP
+    description: 'Postal code for mail'
+    physicalName: MAILING_ZIP
+    dataType: String
+    length: 20
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: CountryCode
+    label: Country Code
+    description: 'ISO country code'
+    physicalName: COUNTRY_CODE
+    dataType: String
+    length: 3
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: PhysicalAddress
+    label: Physical Address
+    description: 'Actual location address'
+    physicalName: PHYSICAL_ADDRESS
+    dataType: String
+    length: 255
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: PhysicalCity
+    label: Physical City
+    description: 'City of actual location'
+    physicalName: PHYSICAL_CITY
+    dataType: String
+    length: 100
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: PhysicalState
+    label: Physical State
+    description: 'State/Province of actual location'
+    physicalName: PHYSICAL_STATE
+    dataType: String
+    length: 50
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: PhysicalZip
+    label: Physical ZIP
+    description: 'Postal code of actual location'
+    physicalName: PHYSICAL_ZIP
+    dataType: String
+    length: 20
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: GroupType
+    label: Group Type
+    description: 'Dealer group classification (Independent, Franchise, Auto Group)'
+    physicalName: GROUP_TYPE
+    dataType: String
+    length: 50
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: CorporateGroupName
+    label: Corporate Group Name
+    description: 'Parent company or group name'
+    physicalName: CORPORATE_GROUP_NAME
+    dataType: String
+    length: 255
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: MarketArea
+    label: Market Area
+    description: 'Geographic market region'
+    physicalName: MARKET_AREA
+    dataType: String
+    length: 100
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: Region
+    label: Region
+    description: 'Business region'
+    physicalName: REGION
+    dataType: String
+    length: 50
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: FCSDRegion
+    label: FCSD Region
+    description: 'Ford Customer Service Division region'
+    physicalName: FCSD_REGION
+    dataType: String
+    length: 10
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: FCSDZone
+    label: FCSD Zone
+    description: 'Ford Customer Service Division zone'
+    physicalName: FCSD_ZONE
+    dataType: String
+    length: 10
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: WholeSaleZone
+    label: Wholesale Zone
+    description: 'Wholesale operations zone'
+    physicalName: WHOLESALE_ZONE
+    dataType: String
+    length: 10
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: TSOZone
+    label: TSO Zone
+    description: 'Technical Service Operations zone'
+    physicalName: TSO_ZONE
+    dataType: String
+    length: 10
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: EliteZone
+    label: Elite Zone
+    description: 'Elite dealer program zone'
+    physicalName: ELITE_ZONE
+    dataType: String
+    length: 10
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: OwnerFirstName
+    label: Owner First Name
+    description: 'Dealer owner first name'
+    physicalName: OWNER_FIRST_NAME
+    dataType: String
+    length: 100
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: OwnerLastName
+    label: Owner Last Name
+    description: 'Dealer owner last name'
+    physicalName: OWNER_LAST_NAME
+    dataType: String
+    length: 100
+    mandatory: false
+    searchable: true
+  - _type: EntityAttribute
+    _name: SourceSystem
+    label: Source System
+    description: 'Origin system (GOLDD or DID)'
+    physicalName: SOURCE_SYSTEM
+    dataType: String
+    length: 10
+    mandatory: false
+    searchable: true
+
+sourceIdGeneration:
+  mode: MANUAL
+  startWith: 1
+
+goldenIdGeneration:
+  mode: SEQUENCE
+  startWith: 10001
+
+primaryKey: amer_ford_dealer360.entities.Dealer.Dealer.GoldenDealerID
+
+matcher:
+  _type: SemQLMatcher
+  _name: Dealer
+  description: 'Strategies for matching dealer data across GOLDD and DID systems'
+  matchRules:
+    - _name: ExactPACodeMatch
+      _type: SemQLMatchRule
+      label: Exact PA Code Match
+      documentation: 'Primary matching rule for GOLDD dealers using PA Code'
+      color: md:blue 900
+      condition: 'Record1.PACode IS NOT NULL AND Record1.PACode = Record2.PACode'
+      matchScore: 100
+    - _name: ExactSalesCodeSubcodeMatch
+      _type: SemQLMatchRule
+      label: Exact Sales Code and Subcode Match
+      documentation: 'Primary matching rule for DID dealers using Sales Code and Subcode'
+      color: md:blue 800
+      condition: 'Record1.SalesCode IS NOT NULL AND Record1.Subcode IS NOT NULL AND Record1.SalesCode = Record2.SalesCode AND Record1.Subcode = Record2.Subcode'
+      matchScore: 100
+    - _name: SalesCodeCrossSystemMatch
+      _type: SemQLMatchRule
+      label: Cross System Sales Code Match
+      documentation: 'Cross-system matching when dealers share the same Sales Code'
+      color: md:blue 700
+      condition: 'Record1.SalesCode IS NOT NULL AND Record1.SalesCode = Record2.SalesCode'
+      matchScore: 85
+    - _name: FuzzyNameLocationMatch
+      _type: SemQLMatchRule
+      label: Fuzzy Name and Location Match
+      documentation: 'Secondary matching using fuzzy name matching and exact location'
+      color: md:blue 500
+      condition: 'Record1.MailingZip = Record2.MailingZip AND Record1.CountryCode = Record2.CountryCode AND (Record1.NormalizedLegalName = Record2.NormalizedLegalName OR Record1.NormalizedTradeName = Record2.NormalizedTradeName)'
+      matchScore: 90
+  useTransitiveMatchScore: true
+  useMultiIterationGrouping: true
+  mergeThresholdNewGroup: 85
+  mergeThresholdMergingUnconfirmed: 85
+  mergeThresholdMergingConfirmed: 85
+  mergeThresholdMergingConfirmedWithUnconfirmed: 85
+  mergeThresholdMergingUnconfirmedWithNewMasters: 85
+  mergeThresholdMergingConfirmedWithNewMasters: 85
+  mergeThresholdRemergingPreviouslySplit: 100
+  autoConfirmGoldenThreshold: 95
+  autoConfirmSingletons: false
